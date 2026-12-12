@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Prati cijene proizvoda i povijest popusta.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>PriceTracker</title>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-icon">↘</span><span>Price<span class="accent">Tracker</span></span></a>
+      <button id="settingsBtn" class="icon-btn" aria-label="Postavke">⚙</button>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">PAMETNI NADZOR CIJENA</div>
+      <h1>Kupi pametnije.<br><span class="muted">Ne plaćaj više.</span></h1>
+      <p>Prati cijene, pronađi povijesne minimume i uhvati popust prije drugih.</p>
+      <form id="addForm" class="add-form">
+        <input id="productUrl" type="url" placeholder="Zalijepi link proizvoda…" required>
+        <button type="submit" class="primary-btn">＋ Dodaj proizvod</button>
+      </form>
+      <div id="status" class="status" role="status"></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat"><span>PROIZVODI</span><strong id="statProducts">0</strong><small>na tvojoj listi</small></article>
+      <article class="stat"><span>AKTIVNI SIGNALI</span><strong id="statEvents">0</strong><small>otkrivene promjene</small></article>
+      <article class="stat"><span>PRATIMO OD</span><strong id="statSince">Danas</strong><small>gradimo povijest cijena</small></article>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="products">Moji proizvodi</button>
+      <button class="tab" data-tab="events">Obavijesti <span id="eventBadge">0</span></button>
+    </nav>
+
+    <main>
+      <section id="productsPanel">
+        <div class="section-head"><div><h2>Lista praćenja</h2><p>Proizvodi koje želiš kupiti po dobroj cijeni.</p></div><button id="notifyBtn" class="ghost-btn">Uključi obavijesti</button></div>
+        <div id="products" class="product-list"><div class="empty">Još nema proizvoda. Zalijepi prvi link iznad.</div></div>
+      </section>
+      <section id="eventsPanel" hidden>
+        <div class="section-head"><div><h2>Obavijesti</h2><p>Promjene cijena i pronađeni promotivni signali.</p></div></div>
+        <div id="events" class="product-list"><div class="empty">Još nema obavijesti.</div></div>
+      </section>
+    </main>
+    <footer>PriceTracker <span>•</span> Besplatni alat za praćenje cijena</footer>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-head"><h2>Postavke</h2><button class="icon-btn">✕</button></form>
+    <label>API URL (Cloudflare Worker)<input id="apiUrl" placeholder="https://price-tracker-api.username.workers.dev"></label>
+    <label>API ključ<input id="apiKey" type="password" placeholder="Tvoj privatni API ključ"></label>
+    <p class="hint">API URL i ključ spremaju se samo u ovoj preglednici. Nikad ne objavljuj ključ u GitHub repozitoriju.</p>
+    <button id="saveSettings" class="primary-btn full">Spremi postavke</button>
+  </dialog>
+
+  <dialog id="productDialog">
+    <div id="productDetail"></div>
+    <form method="dialog"><button class="ghost-btn full">Zatvori</button></form>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
