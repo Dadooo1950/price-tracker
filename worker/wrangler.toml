@@ -7,5 +7,5 @@ crons = ["0 */6 * * *"]
 
 [[d1_databases]]
 binding = "DB"
-database_name = "price-tracker"
-database_id = "YOUR_D1_DATABASE_ID"
+database_name = "price-tracker-db"
+database_id = "48fd2c55-0353-497f-a47a-d12ffdc5a019"
