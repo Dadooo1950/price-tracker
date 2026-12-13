@@ -55,3 +55,4 @@ A service worker requires HTTPS or localhost.
   conservative timeouts. This is not a full SSRF-proof general-purpose proxy; deploy only
   with the included validation and do not expose an unauthenticated fetch endpoint.
 - Never commit API keys.
+.
