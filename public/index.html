@@ -35,6 +35,7 @@
 
     <nav class="tabs">
       <button class="tab active" data-tab="products">Moji proizvodi</button>
+      <button class="tab" data-tab="finder">Globalni Finder</button>
       <button class="tab" data-tab="events">Obavijesti <span id="eventBadge">0</span></button>
     </nav>
 
@@ -42,6 +43,16 @@
       <section id="productsPanel">
         <div class="section-head"><div><h2>Lista praćenja</h2><p>Proizvodi koje želiš kupiti po dobroj cijeni.</p></div><button id="notifyBtn" class="ghost-btn">Uključi obavijesti</button></div>
         <div id="products" class="product-list"><div class="empty">Još nema proizvoda. Zalijepi prvi link iznad.</div></div>
+      </section>
+      <section id="finderPanel" hidden>
+        <div class="section-head"><div><h2>Globalni Price Finder</h2><p>Traži isti proizvod po identifikatoru ili nazivu i izdvaja ponude s potvrđenom dostavom u Hrvatsku.</p></div></div>
+        <form id="findForm" class="add-form finder-form">
+          <input id="findUrl" type="url" placeholder="Zalijepi link proizvoda koji želiš usporediti…" required>
+          <button type="submit" class="primary-btn">⌕ Pronađi ponude</button>
+        </form>
+        <p class="hint">Besplatna pretraga ne pokriva sve trgovine. Prikazujemo samo snažno podudaranje proizvoda i izričitu potvrdu dostave u Hrvatsku. Nepoznate cijene dostave i naknade nećemo izmišljati.</p>
+        <div id="findStatus" class="status" role="status"></div>
+        <div id="findResults" class="product-list"><div class="empty">Zalijepi link proizvoda za početak pretrage.</div></div>
       </section>
       <section id="eventsPanel" hidden>
         <div class="section-head"><div><h2>Obavijesti</h2><p>Promjene cijena i pronađeni promotivni signali.</p></div></div>
